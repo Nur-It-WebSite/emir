@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Каталог — КАНВА</title>
+<meta name="description" content="Каталог одежды КАНВА: фильтры по категории, размеру и цвету." />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div id="page-loader">
+  <div class="loader-mark">
+    <div class="loader-thread"></div>
+    <span>КАНВА</span>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container header-row">
+    <a href="index.html" class="logo">КАН<span>ВА</span></a>
+    <nav class="main-nav">
+      <a href="index.html" data-page="index.html">Главная</a>
+      <a href="catalog.html" data-page="catalog.html">Каталог</a>
+      <a href="catalog.html?category=Рубашки" data-page="">Рубашки</a>
+      <a href="catalog.html?category=Платья" data-page="">Платья</a>
+    </nav>
+    <div class="header-tools">
+      <button class="icon-btn" data-search-toggle aria-label="Поиск">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+      <button class="icon-btn" aria-label="Профиль">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+      </button>
+      <a href="cart.html" class="icon-btn" aria-label="Корзина">
+        <svg viewBox="0 0 24 24"><path d="M6 8h12l-1.2 11.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="cart-badge" data-cart-count>0</span>
+      </a>
+    </div>
+  </div>
+  <div class="search-panel" data-search-panel>
+    <div class="container search-panel-inner">
+      <svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" data-search-input placeholder="Искать: рубашка, джинсы, платье…" />
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    <div class="tape-rule" style="margin-top:24px"></div>
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px 0 4px">
+      <div>
+        <span class="eyebrow">Каталог</span>
+        <h1 style="font-family:var(--font-display);font-size:34px;margin:8px 0 0;">Вся одежда</h1>
+      </div>
+      <button class="btn btn-outline mobile-filter-toggle" id="open-filters">Фильтры</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="catalog-layout" style="padding-top:24px">
+
+      <div class="filters-scrim" id="filters-scrim"></div>
+      <aside class="filters" id="filters-panel">
+        <div style="display:flex;justify-content:space-between;align-items:center" class="filters-close">
+          <strong style="font-family:var(--font-display)">Фильтры</strong>
+          <button class="icon-btn" id="close-filters" aria-label="Закрыть">
+            <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.6"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+          </button>
+        </div>
+
+        <div class="filter-group">
+          <h5>Категория</h5>
+          <div class="filter-chip-row" id="filter-categories"></div>
+        </div>
+
+        <div class="filter-group">
+          <h5>Размер</h5>
+          <div class="filter-chip-row" id="filter-sizes"></div>
+        </div>
+
+        <div class="filter-group">
+          <h5>Цвет</h5>
+          <div class="filter-chip-row" id="filter-colors"></div>
+        </div>
+
+        <div class="filter-group" style="border-bottom:none">
+          <a href="catalog.html" class="filter-clear">Сбросить всё</a>
+        </div>
+      </aside>
+
+      <div>
+        <div class="catalog-toolbar">
+          <span class="catalog-count" id="catalog-count">Товаров: 0</span>
+          <select class="sort-select" id="sort-select">
+            <option value="default">По умолчанию</option>
+            <option value="price-asc">Сначала дешевле</option>
+            <option value="price-desc">Сначала дороже</option>
+            <option value="name">По названию</option>
+          </select>
+        </div>
+        <div class="product-grid" id="catalog-grid"></div>
+        <div class="empty-state" id="catalog-empty" style="display:none">
+          <h3>Ничего не нашлось</h3>
+          <p>Попробуйте изменить фильтры или очистить поиск.</p>
+          <a href="catalog.html" class="btn btn-outline" style="margin-top:18px">Сбросить фильтры</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">КАН<span>ВА</span></div>
+        <p>Минималистичная одежда для тех, кто выбирает вещи, а не тренды.</p>
+      </div>
+      <div>
+        <h5>Каталог</h5>
+        <a href="catalog.html?category=Рубашки">Рубашки</a>
+        <a href="catalog.html?category=Футболки">Футболки</a>
+        <a href="catalog.html?category=Джинсы">Джинсы</a>
+        <a href="catalog.html?category=Платья">Платья</a>
+      </div>
+      <div>
+        <h5>Покупателям</h5>
+        <a href="cart.html">Корзина</a>
+        <a href="checkout.html">Оформление заказа</a>
+      </div>
+      <div>
+        <h5>Контакты</h5>
+        <a href="https://wa.me/508595899" target="_blank" rel="noopener">WhatsApp: +508 595 899</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 КАНВА. Все права защищены.</span>
+      <span>Сделано с вниманием к деталям.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/main.js"></script>
+<script>
+  const COLOR_HEX = {
+    "Молочный": "#F1ECE0", "Хаки": "#7C7A5B", "Чёрный": "#1C1B19",
+    "Белый": "#FFFFFF", "Серый меланж": "#B7B3AC", "Синий": "#33455C",
+    "Терракотовый": "#A6572E", "Голубой": "#AFC6D6"
+  };
+
+  const state = {
+    category: null,
+    sizes: new Set(),
+    colors: new Set(),
+    q: "",
+    sort: "default"
+  };
+
+  function readParams() {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("category")) state.category = params.get("category");
+    if (params.get("q")) state.q = params.get("q");
+  }
+
+  function renderFilterChips() {
+    const catWrap = document.getElementById("filter-categories");
+    catWrap.innerHTML = CATEGORIES.map(
+      (c) => `<button class="chip ${state.category === c ? "active" : ""}" data-cat="${c}">${c}</button>`
+    ).join("");
+
+    const sizeWrap = document.getElementById("filter-sizes");
+    sizeWrap.innerHTML = ALL_SIZES.map(
+      (s) => `<button class="chip ${state.sizes.has(s) ? "active" : ""}" data-size="${s}">${s}</button>`
+    ).join("");
+
+    const colorWrap = document.getElementById("filter-colors");
+    colorWrap.innerHTML = ALL_COLORS.map(
+      (c) => `<button class="chip swatch ${state.colors.has(c) ? "active" : ""}" data-color="${c}">
+        <span class="dot" style="background:${COLOR_HEX[c] || "#ccc"}"></span>${c}</button>`
+    ).join("");
+
+    catWrap.querySelectorAll("[data-cat]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.category = state.category === btn.dataset.cat ? null : btn.dataset.cat;
+        renderFilterChips();
+        renderGrid();
+      });
+    });
+    sizeWrap.querySelectorAll("[data-size]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.sizes.has(btn.dataset.size) ? state.sizes.delete(btn.dataset.size) : state.sizes.add(btn.dataset.size);
+        renderFilterChips();
+        renderGrid();
+      });
+    });
+    colorWrap.querySelectorAll("[data-color]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.colors.has(btn.dataset.color) ? state.colors.delete(btn.dataset.color) : state.colors.add(btn.dataset.color);
+        renderFilterChips();
+        renderGrid();
+      });
+    });
+  }
+
+  function getFiltered() {
+    let list = PRODUCTS.filter((p) => {
+      if (state.category && p.category !== state.category) return false;
+      if (state.sizes.size && ![...state.sizes].some((s) => p.sizes.includes(s))) return false;
+      if (state.colors.size && ![...state.colors].some((c) => p.colors.includes(c))) return false;
+      if (state.q) {
+        const hay = (p.title + " " + p.category).toLowerCase();
+        if (!hay.includes(state.q.toLowerCase())) return false;
+      }
+      return true;
+    });
+    if (state.sort === "price-asc") list = [...list].sort((a, b) => a.price - b.price);
+    if (state.sort === "price-desc") list = [...list].sort((a, b) => b.price - a.price);
+    if (state.sort === "name") list = [...list].sort((a, b) => a.title.localeCompare(b.title, "ru"));
+    return list;
+  }
+
+  function productCardHTML(p) {
+    const badge = p.tag
+      ? `<span class="product-badge ${p.tag === "скидка" ? "sale" : ""}">${p.tag}</span>`
+      : "";
+    const price = p.oldPrice
+      ? `<span class="old">${formatPrice(p.oldPrice)}</span>${formatPrice(p.price)}`
+      : formatPrice(p.price);
+    return `
+    <div class="product-card">
+      <a href="product.html?id=${p.id}" class="thumb">
+        ${badge}
+        <img class="skeleton" data-src="${p.image}" alt="${p.title}" loading="lazy" />
+      </a>
+      <div class="quick-add">
+        <button type="button" data-quick-add="${p.id}">В корзину</button>
+      </div>
+      <a href="product.html?id=${p.id}" class="product-info">
+        <span>
+          <h3>${p.title}</h3>
+          <span class="cat">${p.category}</span>
+        </span>
+        <span class="product-price">${price}</span>
+      </a>
+    </div>`;
+  }
+
+  function renderGrid() {
+    const grid = document.getElementById("catalog-grid");
+    const empty = document.getElementById("catalog-empty");
+    const list = getFiltered();
+    document.getElementById("catalog-count").textContent = `Товаров: ${list.length}`;
+
+    if (!list.length) {
+      grid.style.display = "none";
+      empty.style.display = "block";
+      return;
+    }
+    grid.style.display = "grid";
+    empty.style.display = "none";
+    grid.innerHTML = list.map(productCardHTML).join("");
+    initLazyLoad(grid);
+    grid.querySelectorAll("[data-quick-add]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        const p = findProduct(btn.dataset.quickAdd);
+        addToCart(p.id, p.sizes[1] || p.sizes[0], p.colors[0], 1);
+        showToast(`«${p.title}» добавлен в корзину`);
+      });
+    });
+  }
+
+  document.getElementById("sort-select").addEventListener("change", (e) => {
+    state.sort = e.target.value;
+    renderGrid();
+  });
+
+  const filtersPanel = document.getElementById("filters-panel");
+  const scrim = document.getElementById("filters-scrim");
+  document.getElementById("open-filters").addEventListener("click", () => {
+    filtersPanel.classList.add("open");
+    scrim.classList.add("open");
+  });
+  document.getElementById("close-filters").addEventListener("click", closeFilters);
+  scrim.addEventListener("click", closeFilters);
+  function closeFilters() {
+    filtersPanel.classList.remove("open");
+    scrim.classList.remove("open");
+  }
+
+  readParams();
+  renderFilterChips();
+  renderGrid();
+</script>
+</body>
+</html>

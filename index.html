@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>КАНВА — минималистичная одежда на каждый день</title>
+<meta name="description" content="КАНВА — интернет-магазин одежды. Базовый гардероб, собранный без лишнего: рубашки, футболки, джинсы, платья, куртки." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div id="page-loader">
+  <div class="loader-mark">
+    <div class="loader-thread"></div>
+    <span>КАНВА</span>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container header-row">
+    <a href="index.html" class="logo">КАН<span>ВА</span></a>
+    <nav class="main-nav">
+      <a href="index.html" data-page="index.html">Главная</a>
+      <a href="catalog.html" data-page="catalog.html">Каталог</a>
+      <a href="catalog.html?category=Рубашки" data-page="">Рубашки</a>
+      <a href="catalog.html?category=Платья" data-page="">Платья</a>
+    </nav>
+    <div class="header-tools">
+      <button class="icon-btn" data-search-toggle aria-label="Поиск">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+      <button class="icon-btn" aria-label="Профиль">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+      </button>
+      <a href="cart.html" class="icon-btn" aria-label="Корзина">
+        <svg viewBox="0 0 24 24"><path d="M6 8h12l-1.2 11.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="cart-badge" data-cart-count>0</span>
+      </a>
+    </div>
+  </div>
+  <div class="search-panel" data-search-panel>
+    <div class="container search-panel-inner">
+      <svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" data-search-input placeholder="Искать: рубашка, джинсы, платье…" />
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero container">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">Коллекция «Межсезонье»</span>
+        <h1>Гардероб,<br />собранный по одной мерке — вашей.</h1>
+        <p>Без сезонных капризов и лишних деталей: плотные ткани, прямой крой, цвета, которые сочетаются друг с другом сами по себе.</p>
+        <div class="hero-actions">
+          <a href="catalog.html" class="btn">Смотреть каталог</a>
+          <a href="catalog.html?category=Новинки" class="btn btn-outline">Новинки сезона</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="https://picsum.photos/seed/canva-hero/900/1125" alt="Модель в одежде КАНВА" />
+        <span class="hero-tag">Осень / Зима — 24</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="container"><div class="tape-rule" style="margin-top:56px"></div></div>
+
+  <section class="section container reveal">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Категории</span>
+        <h2>С чего начать</h2>
+      </div>
+    </div>
+    <div class="cat-strip" id="home-categories"></div>
+  </section>
+
+  <section class="section container reveal" style="padding-top:0">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Подборка</span>
+        <h2>Новинки и хиты</h2>
+      </div>
+      <a href="catalog.html" class="link-more">Весь каталог →</a>
+    </div>
+    <div class="product-grid" id="home-products"></div>
+  </section>
+
+  <section class="container reveal">
+    <div class="usp-strip">
+      <div class="usp-item">
+        <h4>Доставка по городу</h4>
+        <p>Оформляем заказ напрямую в WhatsApp — подтверждаем детали и сроки лично с вами.</p>
+      </div>
+      <div class="usp-item">
+        <h4>Проверка размера</h4>
+        <p>Сомневаетесь между размерами? Уточним посадку до отправки заказа.</p>
+      </div>
+      <div class="usp-item">
+        <h4>Возврат и обмен</h4>
+        <p>14 дней на обмен, если вещь не подошла по размеру или цвету.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">КАН<span>ВА</span></div>
+        <p>Минималистичная одежда для тех, кто выбирает вещи, а не тренды.</p>
+      </div>
+      <div>
+        <h5>Каталог</h5>
+        <a href="catalog.html?category=Рубашки">Рубашки</a>
+        <a href="catalog.html?category=Футболки">Футболки</a>
+        <a href="catalog.html?category=Джинсы">Джинсы</a>
+        <a href="catalog.html?category=Платья">Платья</a>
+      </div>
+      <div>
+        <h5>Покупателям</h5>
+        <a href="cart.html">Корзина</a>
+        <a href="checkout.html">Оформление заказа</a>
+      </div>
+      <div>
+        <h5>Контакты</h5>
+        <a href="https://wa.me/508595899" target="_blank" rel="noopener">WhatsApp: +508 595 899</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 КАНВА. Все права защищены.</span>
+      <span>Сделано с вниманием к деталям.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/main.js"></script>
+<script>
+  function renderHomeCategories() {
+    const wrap = document.getElementById("home-categories");
+    const shown = CATEGORIES.slice(0, 4);
+    wrap.innerHTML = shown
+      .map((cat) => {
+        const product = PRODUCTS.find((p) => p.category === cat);
+        return `
+        <a class="cat-card" href="catalog.html?category=${encodeURIComponent(cat)}">
+          <img data-src="${product.image}" alt="${cat}" loading="lazy" />
+          <span>${cat}</span>
+        </a>`;
+      })
+      .join("");
+    initLazyLoad(wrap);
+  }
+
+  function renderHomeProducts() {
+    const wrap = document.getElementById("home-products");
+    const featured = PRODUCTS.filter((p) => p.tag).slice(0, 8);
+    wrap.innerHTML = featured.map(productCardHTML).join("");
+    initLazyLoad(wrap);
+    bindQuickAdd(wrap);
+  }
+
+  function productCardHTML(p) {
+    const badge = p.tag
+      ? `<span class="product-badge ${p.tag === "скидка" ? "sale" : ""}">${p.tag}</span>`
+      : "";
+    const price = p.oldPrice
+      ? `<span class="old">${formatPrice(p.oldPrice)}</span>${formatPrice(p.price)}`
+      : formatPrice(p.price);
+    return `
+    <div class="product-card">
+      <a href="product.html?id=${p.id}" class="thumb">
+        ${badge}
+        <img class="skeleton" data-src="${p.image}" alt="${p.title}" loading="lazy" />
+      </a>
+      <div class="quick-add">
+        <button type="button" data-quick-add="${p.id}">В корзину</button>
+      </div>
+      <a href="product.html?id=${p.id}" class="product-info">
+        <span>
+          <h3>${p.title}</h3>
+          <span class="cat">${p.category}</span>
+        </span>
+        <span class="product-price">${price}</span>
+      </a>
+    </div>`;
+  }
+
+  function bindQuickAdd(root) {
+    root.querySelectorAll("[data-quick-add]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        const p = findProduct(btn.dataset.quickAdd);
+        addToCart(p.id, p.sizes[1] || p.sizes[0], p.colors[0], 1);
+        showToast(`«${p.title}» добавлен в корзину`);
+      });
+    });
+  }
+
+  renderHomeCategories();
+  renderHomeProducts();
+</script>
+</body>
+</html>

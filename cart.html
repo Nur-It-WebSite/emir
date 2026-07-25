@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Корзина — КАНВА</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div id="page-loader">
+  <div class="loader-mark">
+    <div class="loader-thread"></div>
+    <span>КАНВА</span>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container header-row">
+    <a href="index.html" class="logo">КАН<span>ВА</span></a>
+    <nav class="main-nav">
+      <a href="index.html" data-page="index.html">Главная</a>
+      <a href="catalog.html" data-page="catalog.html">Каталог</a>
+      <a href="catalog.html?category=Рубашки" data-page="">Рубашки</a>
+      <a href="catalog.html?category=Платья" data-page="">Платья</a>
+    </nav>
+    <div class="header-tools">
+      <button class="icon-btn" data-search-toggle aria-label="Поиск">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+      <button class="icon-btn" aria-label="Профиль">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+      </button>
+      <a href="cart.html" class="icon-btn" aria-label="Корзина">
+        <svg viewBox="0 0 24 24"><path d="M6 8h12l-1.2 11.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="cart-badge" data-cart-count>0</span>
+      </a>
+    </div>
+  </div>
+  <div class="search-panel" data-search-panel>
+    <div class="container search-panel-inner">
+      <svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" data-search-input placeholder="Искать: рубашка, джинсы, платье…" />
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="tape-rule" style="margin-top:24px"></div>
+  <div style="padding:18px 0 4px">
+    <span class="eyebrow">Ваш заказ</span>
+    <h1 style="font-family:var(--font-display);font-size:34px;margin:8px 0 0;">Корзина</h1>
+  </div>
+
+  <div id="cart-root"></div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">КАН<span>ВА</span></div>
+        <p>Минималистичная одежда для тех, кто выбирает вещи, а не тренды.</p>
+      </div>
+      <div>
+        <h5>Каталог</h5>
+        <a href="catalog.html?category=Рубашки">Рубашки</a>
+        <a href="catalog.html?category=Футболки">Футболки</a>
+        <a href="catalog.html?category=Джинсы">Джинсы</a>
+        <a href="catalog.html?category=Платья">Платья</a>
+      </div>
+      <div>
+        <h5>Покупателям</h5>
+        <a href="cart.html">Корзина</a>
+        <a href="checkout.html">Оформление заказа</a>
+      </div>
+      <div>
+        <h5>Контакты</h5>
+        <a href="https://wa.me/508595899" target="_blank" rel="noopener">WhatsApp: +508 595 899</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 КАНВА. Все права защищены.</span>
+      <span>Сделано с вниманием к деталям.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/main.js"></script>
+<script>
+  function renderCart() {
+    const root = document.getElementById("cart-root");
+    const cart = getCart();
+
+    if (!cart.length) {
+      root.innerHTML = `
+        <div class="empty-cart">
+          <h2>В корзине пока пусто</h2>
+          <p>Загляните в каталог — там всё то, что стоит добавить.</p>
+          <a href="catalog.html" class="btn">Перейти в каталог</a>
+        </div>`;
+      return;
+    }
+
+    const lines = cart
+      .map((l) => {
+        const p = findProduct(l.id);
+        if (!p) return "";
+        const lineTotal = p.price * l.qty;
+        return `
+        <div class="cart-line" data-line="${p.id}__${l.size}__${l.color}">
+          <img data-src="${p.image}" alt="${p.title}" loading="lazy" />
+          <div>
+            <p class="cart-line-title">${p.title}</p>
+            <p class="cart-line-opts">Размер: ${l.size} · Цвет: ${l.color}</p>
+            <div class="cart-line-controls">
+              <div class="qty-row">
+                <button type="button" data-decr>−</button>
+                <span>${l.qty}</span>
+                <button type="button" data-incr>+</button>
+              </div>
+              <button type="button" class="cart-line-remove" data-remove>Удалить</button>
+            </div>
+          </div>
+          <div class="cart-line-total">${formatPrice(lineTotal)}</div>
+        </div>`;
+      })
+      .join("");
+
+    const total = cartTotal();
+    const count = cartCount();
+
+    root.innerHTML = `
+      <div class="cart-layout">
+        <div>${lines}</div>
+        <aside class="summary-card">
+          <h3>Итого</h3>
+          <div class="summary-row"><span>Товаров</span><span>${count}</span></div>
+          <div class="summary-row"><span>Доставка</span><span>по договорённости</span></div>
+          <div class="summary-row total"><span>К оплате</span><span>${formatPrice(total)}</span></div>
+          <a href="checkout.html" class="btn btn-block">Оформить заказ</a>
+          <a href="catalog.html" class="btn btn-outline btn-block" style="margin-top:10px">Продолжить покупки</a>
+        </aside>
+      </div>
+    `;
+
+    initLazyLoad(root);
+
+    root.querySelectorAll(".cart-line").forEach((lineEl) => {
+      const [id, size, color] = lineEl.dataset.line.split("__");
+      const p = findProduct(id);
+      const currentLine = getCart().find(
+        (l) => l.id === id && l.size === size && l.color === color
+      );
+
+      lineEl.querySelector("[data-incr]").addEventListener("click", () => {
+        updateCartQty(id, size, color, currentLine.qty + 1);
+        renderCart();
+      });
+      lineEl.querySelector("[data-decr]").addEventListener("click", () => {
+        updateCartQty(id, size, color, currentLine.qty - 1);
+        renderCart();
+      });
+      lineEl.querySelector("[data-remove]").addEventListener("click", () => {
+        removeFromCart(id, size, color);
+        showToast(`«${p.title}» удалён из корзины`);
+        renderCart();
+      });
+    });
+  }
+
+  renderCart();
+</script>
+</body>
+</html>

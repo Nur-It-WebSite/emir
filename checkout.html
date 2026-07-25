@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Оформление заказа — КАНВА</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div id="page-loader">
+  <div class="loader-mark">
+    <div class="loader-thread"></div>
+    <span>КАНВА</span>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container header-row">
+    <a href="index.html" class="logo">КАН<span>ВА</span></a>
+    <nav class="main-nav">
+      <a href="index.html" data-page="index.html">Главная</a>
+      <a href="catalog.html" data-page="catalog.html">Каталог</a>
+      <a href="catalog.html?category=Рубашки" data-page="">Рубашки</a>
+      <a href="catalog.html?category=Платья" data-page="">Платья</a>
+    </nav>
+    <div class="header-tools">
+      <button class="icon-btn" data-search-toggle aria-label="Поиск">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+      <button class="icon-btn" aria-label="Профиль">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+      </button>
+      <a href="cart.html" class="icon-btn" aria-label="Корзина">
+        <svg viewBox="0 0 24 24"><path d="M6 8h12l-1.2 11.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="cart-badge" data-cart-count>0</span>
+      </a>
+    </div>
+  </div>
+  <div class="search-panel" data-search-panel>
+    <div class="container search-panel-inner">
+      <svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" data-search-input placeholder="Искать: рубашка, джинсы, платье…" />
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="tape-rule" style="margin-top:24px"></div>
+  <div style="padding:18px 0 4px">
+    <span class="eyebrow">Последний шаг</span>
+    <h1 style="font-family:var(--font-display);font-size:34px;margin:8px 0 0;">Оформление заказа</h1>
+  </div>
+
+  <div id="checkout-root"></div>
+</main>
+
+<div class="modal-overlay" id="success-modal">
+  <div class="modal-card">
+    <div class="modal-check">
+      <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+    <h3>Заказ отправлен</h3>
+    <p>Мы открыли WhatsApp с готовым сообщением — просто нажмите «Отправить» в чате, и мы подтвердим заказ.</p>
+    <a href="index.html" class="btn btn-block">Вернуться на главную</a>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">КАН<span>ВА</span></div>
+        <p>Минималистичная одежда для тех, кто выбирает вещи, а не тренды.</p>
+      </div>
+      <div>
+        <h5>Каталог</h5>
+        <a href="catalog.html?category=Рубашки">Рубашки</a>
+        <a href="catalog.html?category=Футболки">Футболки</a>
+        <a href="catalog.html?category=Джинсы">Джинсы</a>
+        <a href="catalog.html?category=Платья">Платья</a>
+      </div>
+      <div>
+        <h5>Покупателям</h5>
+        <a href="cart.html">Корзина</a>
+        <a href="checkout.html">Оформление заказа</a>
+      </div>
+      <div>
+        <h5>Контакты</h5>
+        <a href="https://wa.me/508595899" target="_blank" rel="noopener">WhatsApp: +508 595 899</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 КАНВА. Все права защищены.</span>
+      <span>Сделано с вниманием к деталям.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/main.js"></script>
+<script>
+  function renderCheckout() {
+    const root = document.getElementById("checkout-root");
+    const cart = getCart();
+
+    if (!cart.length) {
+      root.innerHTML = `
+        <div class="empty-cart">
+          <h2>Корзина пуста</h2>
+          <p>Добавьте товары, чтобы оформить заказ.</p>
+          <a href="catalog.html" class="btn">Перейти в каталог</a>
+        </div>`;
+      return;
+    }
+
+    const miniLines = cart
+      .map((l) => {
+        const p = findProduct(l.id);
+        return p
+          ? `<div class="mini-line"><span>${p.title} (${l.size}, ${l.color}) × ${l.qty}</span><span>${formatPrice(p.price * l.qty)}</span></div>`
+          : "";
+      })
+      .join("");
+
+    root.innerHTML = `
+      <div class="checkout-layout">
+        <form id="checkout-form" novalidate>
+          <div class="form-field">
+            <label for="f-name">Имя</label>
+            <input type="text" id="f-name" name="name" placeholder="Как к вам обращаться" />
+            <div class="field-error" data-error-for="name">Пожалуйста, укажите имя</div>
+          </div>
+          <div class="form-field">
+            <label for="f-phone">Телефон</label>
+            <input type="tel" id="f-phone" name="phone" placeholder="+996 ___ ___ ___" />
+            <div class="field-error" data-error-for="phone">Укажите телефон для связи</div>
+          </div>
+          <div class="form-field">
+            <label for="f-address">Адрес доставки</label>
+            <input type="text" id="f-address" name="address" placeholder="Город, улица, дом, квартира" />
+            <div class="field-error" data-error-for="address">Укажите адрес доставки</div>
+          </div>
+          <div class="form-field">
+            <label for="f-comment">Комментарий к заказу (необязательно)</label>
+            <textarea id="f-comment" name="comment" placeholder="Например: удобное время доставки"></textarea>
+          </div>
+          <button type="submit" class="btn btn-block">Отправить заказ в WhatsApp</button>
+          <p class="pd-note">После отправки откроется WhatsApp с готовым сообщением — заказ нужно будет подтвердить отправкой сообщения менеджеру.</p>
+        </form>
+
+        <aside class="summary-card">
+          <h3>Ваш заказ</h3>
+          <div class="mini-cart">${miniLines}</div>
+          <div class="summary-row total"><span>Итого</span><span id="checkout-total">${formatPrice(cartTotal())}</span></div>
+        </aside>
+      </div>
+    `;
+
+    const form = document.getElementById("checkout-form");
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = form.name.value.trim();
+      const phone = form.phone.value.trim();
+      const address = form.address.value.trim();
+      const comment = form.comment.value.trim();
+
+      let valid = true;
+      toggleError("name", !name);
+      toggleError("phone", !phone);
+      toggleError("address", !address);
+      if (!name) valid = false;
+      if (!phone) valid = false;
+      if (!address) valid = false;
+      if (!valid) return;
+
+      sendOrderToWhatsApp({ name, phone, address, comment });
+      document.getElementById("success-modal").classList.add("open");
+      clearCart();
+    });
+
+    function toggleError(field, show) {
+      const el = form.querySelector(`[data-error-for="${field}"]`);
+      if (el) el.classList.toggle("show", show);
+    }
+  }
+
+  renderCheckout();
+</script>
+</body>
+</html>
